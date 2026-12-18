@@ -1,0 +1,90 @@
+{
+  "group": "BY J&Z GROUP",
+  "groupBn": "জে অ্যান্ড জেড গ্রুপ",
+  "brandImage": "",
+  "primary": "#0b4248",
+  "tagline": "Laboni Beach Point, Cox’s Bazar",
+  "taglineBn": "লাবণী বিচ পয়েন্ট, কক্সবাজার",
+  "heroAlt": "Waves at sunset on Cox’s Bazar beach",
+  "heroAltBn": "কক্সবাজার সৈকতে সূর্যাস্তের ঢেউ",
+  "portrait": "/images/facade.webp",
+  "portraitCaption": "Hotel Kollol at Laboni Point",
+  "portraitCaptionBn": "লাবণী পয়েন্টে হোটেল কল্লোল",
+  "locationImage": "/images/experience.webp",
+  "diningImage": "/images/dining.webp",
+  "experienceImage": "/images/experience.webp",
+  "locationHeading": "At Laboni Beach Point",
+  "locationHeadingBn": "লাবণী বিচ পয়েন্টে",
+  "locationBody": "Walk down to the shore or explore the local market. Hotel Kollol sits in the Hotel Motel Zone on Sea Beach Road.",
+  "locationBodyBn": "সৈকতে হাঁটুন বা স্থানীয় বাজার ঘুরুন। হোটেল কল্লোল সি বিচ রোডের হোটেল মোটেল জোনে।",
+  "showRooms": true,
+  "showOffers": true,
+  "showLocation": true,
+  "showPortrait": true,
+  "featured": [
+    "executive-couple",
+    "deluxe-pool",
+    "premium-sea"
+  ],
+  "gallery": [
+    {
+      "image": "/images/facade.webp",
+      "en": "Hotel exterior · guest reference",
+      "bn": "হোটেলের বাইরের দৃশ্য · রেফারেন্স ছবি"
+    },
+    {
+      "image": "/images/lobby.webp",
+      "en": "Hotel lobby · guest reference",
+      "bn": "হোটেলের লবি · রেফারেন্স ছবি"
+    },
+    {
+      "image": "/images/room-reference.webp",
+      "en": "Hotel room · guest reference",
+      "bn": "হোটেল রুম · রেফারেন্স ছবি"
+    },
+    {
+      "image": "/images/hero.webp",
+      "en": "Cox’s Bazar beach",
+      "bn": "কক্সবাজার সৈকত"
+    },
+    {
+      "image": "/images/experience.webp",
+      "en": "Laboni Beach",
+      "bn": "লাবণী সৈকত"
+    },
+    {
+      "image": "/images/dining.webp",
+      "en": "Dining · illustrative photo",
+      "bn": "খাবার · নমুনা ছবি"
+    }
+  ],
+  "menu": [
+    {
+      "page": "rooms",
+      "en": "Rooms",
+      "bn": "রুম"
+    },
+    {
+      "page": "dining",
+      "en": "Dining",
+      "bn": "খাবার"
+    },
+    {
+      "page": "experiences",
+      "en": "Experiences",
+      "bn": "অভিজ্ঞতা"
+    },
+    {
+      "page": "offers",
+      "en": "Offers",
+      "bn": "অফার"
+    },
+    {
+      "page": "contact",
+      "en": "Contact",
+      "bn": "যোগাযোগ"
+    }
+  ],
+  "copy": {},
+  "version": 1
+}

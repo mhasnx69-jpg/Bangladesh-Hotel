@@ -1,0 +1,36 @@
+.roomFilters { display:flex;align-items:end;flex-wrap:wrap;gap:.8rem;margin:.8rem 0 1.1rem }
+.roomFilters label { min-width:0;max-width:100% }
+.roomFilters input,.roomFilters select { width:100% }
+.unitGrid { display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.65rem;margin-top:1rem }
+.unitTile { min-width:0;display:grid;grid-template-columns:1fr auto;align-items:center;text-align:left;gap:.4rem .3rem;padding:.95rem;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:var(--paper) }
+.unitTile:hover,.unitTile[aria-pressed=true] { border-color:var(--sea);background:#eff6f3 }
+.unitTile svg { grid-column:2;grid-row:1;color:var(--sea) }
+.unitTile strong { grid-column:1;grid-row:1;font-size:1.12rem;overflow-wrap:anywhere }
+.unitTile span,.unitTile small { grid-column:1/-1;overflow-wrap:anywhere }
+.unitTile span { font-size:.78rem;color:var(--mute) }
+.unitTile small { justify-self:start;border-radius:4px;padding:.14rem .45rem;background:#dceee4;color:#285337;font-weight:600 }
+.state-cleaning small,.state-inspection small { background:#fff1d1;color:#6c4a08 }
+.state-dirty small,.state-blocked small { background:#f8e1d6;color:#703415 }
+.state-occupied small { background:#dee8f2;color:#254d70 }
+.unitDetail h3,.unitDetail p,.folioPaper h3 { margin:.4rem 0 }
+.unitDetail details { margin-top:.8rem }
+.unitDetail .areaTitle { margin:0 }
+.folioDialog { position:fixed;inset:0;margin:auto;background:var(--paper);color:var(--ink);border:1px solid var(--line);border-radius:.8rem;padding:1.25rem;width:min(560px,94vw);max-height:90dvh;overflow:auto;box-shadow:0 18px 60px #143b3b30 }
+.folioDialog::backdrop { background:#102e34aa }
+.folioTools { display:flex;justify-content:flex-end;gap:.4rem }
+.folioPaper { overflow-wrap:anywhere;padding:.5rem }
+.folioPaper h2 { margin:.4rem 0;font-size:2rem }
+.folioPaper h3 { font-size:1.18rem;margin-top:1.25rem }
+.folioLine { display:flex;gap:1rem;align-items:baseline;justify-content:space-between;padding:.32rem 0;font-variant-numeric:tabular-nums }
+.folioLine span:last-child { flex-shrink:0 }
+.folioTotal { border-block:1px solid var(--line);font-weight:600 }
+.folioDue { font-weight:bold;font-size:1.18rem;border-top:2px solid var(--deep);margin:.5rem 0 }
+.folioCollect { border-top:1px solid var(--line);margin:.6rem .5rem 0;padding-top:1rem }
+@media print {
+  body:has(> .folioDialog[open]) > :not(.folioDialog) {display:none!important}
+  html:has(.folioDialog[open]), body:has(.folioDialog[open]) {overflow:visible!important;height:auto!important}
+  .folioDialog[open] {display:block;position:static;inset:auto;width:100%;height:auto;max-height:none;max-width:none;overflow:visible;margin:0;padding:0;border:0;box-shadow:none;background:white;color:black}
+  .folioDialog::backdrop {background:none}
+  .folioPaper .folioLine { break-inside:avoid }
+}
+

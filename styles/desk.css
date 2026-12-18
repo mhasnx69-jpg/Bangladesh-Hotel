@@ -1,0 +1,447 @@
+/* The staff desk keeps the current task beside persistent navigation on larger screens. */
+.desk {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  column-gap: clamp(1rem, 2.5vw, 2.4rem);
+  align-items: start;
+  align-content: start;
+  width: min(1460px, 94%);
+  padding-top: 2rem;
+}
+.deskTitle {
+  grid-column: 1/-1;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
+}
+.deskTitle h1 {
+  font-size: clamp(2.1rem, 3.3vw, 3.4rem);
+  margin: 0.15em 0;
+}
+.deskTitle .eyebrow {
+  color: var(--sea);
+}
+.desk > .deskNav {
+  grid-column: 1;
+  grid-row: 2 / span 3;
+  align-self: start;
+  position: sticky;
+  top: 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.18rem;
+  background: #e9efec;
+  border: 1px solid #d8e3df;
+  border-radius: 9px;
+  padding: 0.55rem;
+  margin: 0;
+}
+.desk > .deskNav button {
+  display: flex;
+  align-items: center;
+  gap: 0.68rem;
+  padding: 0.48rem 0.75rem;
+  min-height: 38px;
+  text-align: left;
+  border: 0;
+  border-radius: 5px;
+  color: #284c4d;
+  background: transparent;
+  font: 500 0.9rem/1.35 var(--sans);
+}
+.desk > .deskNav button:hover {
+  background: #d9e5e0;
+}
+.desk > .deskNav button.active {
+  background: var(--deep);
+  color: white;
+}
+.desk > .notice,
+.deskWorkspace {
+  grid-column: 2;
+  min-width: 0;
+}
+.deskWorkspace > .panel,
+.commerce > .panel {
+  margin-bottom: 1rem;
+}
+.deskWorkspace .kpis {
+  grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+}
+.deskWorkspace .kpis .panel {
+  margin-bottom: 0.75rem;
+}
+.deskQuick,
+.channelGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 0.8rem;
+  margin: 0.15rem 0 1.25rem;
+}
+.deskQuick button,
+.channelCard {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  text-align: left;
+  padding: 1rem;
+  color: var(--deep);
+}
+.deskQuick button {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+.deskQuick button:hover {
+  border-color: var(--sea);
+  background: #eff5f2;
+}
+.deskQuick strong {
+  font-weight: 600;
+  font-size: 0.93rem;
+}
+.areaTitle,
+.registerFilters,
+.cartPick,
+.billTotal,
+.recordLine,
+.sortControls,
+.receiptLine,
+.studioPublish,
+.pagination {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+.areaTitle,
+.billTotal,
+.recordLine,
+.receiptLine,
+.studioPublish {
+  justify-content: space-between;
+}
+.areaTitle {
+  margin-bottom: 1.2rem;
+}
+.areaTitle h2 {
+  margin: 0;
+}
+.areaTitle p {
+  font-size: 0.94rem;
+  color: var(--mute);
+  margin: 0.4rem 0 0;
+}
+.areaTitle > .button,
+.areaTitle > .outline {
+  flex-shrink: 0;
+}
+.channelCard h3 {
+  font: 600 1.03rem var(--sans);
+  margin: 1rem 0 0.75rem;
+  letter-spacing: 0;
+}
+.channelCard > div {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.statusTag {
+  display: inline-flex;
+  border-radius: 18px;
+  padding: 0.2rem 0.6rem;
+  background: #f2eadc;
+  color: #68471b;
+  font-size: 0.79rem;
+  font-weight: 600;
+}
+.statusTag.positive {
+  background: #dff2e7;
+  color: #145439;
+}
+.statusTag.muted {
+  background: #e8e9e6;
+  color: #525c55;
+}
+.switch {
+  background: #74817d;
+  border: 0;
+  border-radius: 20px;
+  padding: 3px;
+  display: inline-flex;
+  width: 43px;
+  height: 25px;
+}
+.switch span {
+  width: 19px;
+  height: 19px;
+  background: white;
+  border-radius: 50%;
+  transition: transform 0.15s;
+}
+.switch[aria-checked='true'] {
+  background: var(--sea);
+}
+.switch[aria-checked='true'] span {
+  transform: translateX(18px);
+}
+.recordLine,
+.receiptLine,
+.cartLine {
+  border-top: 1px solid var(--line);
+  padding: 0.7rem 0;
+}
+.recordLine > div:first-child {
+  flex: 1;
+}
+.recordLine small,
+.cartLine small,
+.commerce td small,
+.reportTotals small {
+  display: block;
+  color: var(--mute);
+  font-size: 0.8rem;
+  overflow-wrap: anywhere;
+}
+.registerFilters,
+.cartPick {
+  align-items: flex-end;
+  flex-wrap: wrap;
+  margin: 0.6rem 0 1rem;
+}
+.registerFilters label,
+.cartPick label {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.88rem;
+  min-width: 120px;
+}
+.registerFilters input,
+.registerFilters select {
+  color: var(--ink);
+  background: white;
+  border: 1px solid #aabbb6;
+  border-radius: 4px;
+  min-height: 43px;
+  padding: 0.5rem 0.7rem;
+  width: 100%;
+}
+.cartLine {
+  display: flex;
+  gap: 0.7rem;
+  align-items: center;
+}
+.cartLine > div:first-child {
+  flex: 1;
+}
+.cartLine label {
+  width: 4.5rem;
+}
+.billTotal {
+  background: #edf3ef;
+  padding: 0.75rem 1rem;
+  border-radius: 4px;
+  flex-wrap: wrap;
+}
+.billTotal span {
+  font-size: 0.87rem;
+}
+.billTotal b {
+  font-size: 1.2rem;
+}
+.commerce .actions {
+  margin: 1rem 0;
+}
+.commerce td {
+  vertical-align: top;
+}
+.emptyState {
+  text-align: center;
+  padding: 2.2rem 0;
+  color: var(--mute);
+}
+.emptyState svg {
+  margin: 0 auto;
+}
+.pagination {
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+.pagination .outline {
+  min-height: 34px;
+  padding: 0.3rem 0.65rem;
+}
+.reportTotals {
+  margin: 1rem 0;
+}
+.reportTotals > div {
+  padding: 0.8rem;
+  background: #eef3ef;
+  border-radius: 5px;
+}
+.reportTotals b {
+  display: block;
+  font-size: 1.22rem;
+}
+.ledgerTable {
+  max-height: 360px;
+  overflow: auto;
+}
+.studioTabs {
+  display: flex;
+  gap: 0.4rem;
+  flex-wrap: wrap;
+  margin: 1rem 0;
+}
+.studioTabs button,
+.sortControls button {
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 0.4rem 0.7rem;
+  background: white;
+}
+.studioTabs .active {
+  background: var(--deep);
+  color: white;
+}
+.studioRow,
+.galleryEditor {
+  border-bottom: 1px solid var(--line);
+  padding: 0.65rem 0;
+}
+.galleryEditor {
+  display: grid;
+  grid-template-columns: 80px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 0.8rem;
+}
+.galleryEditor img {
+  width: 80px;
+  height: 65px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+.sortControls button {
+  padding: 0.5rem;
+}
+.studioRow .sortControls {
+  margin-top: 0.5rem;
+}
+.studioPublish {
+  flex-wrap: wrap;
+  background: #edf3ef;
+  padding: 0.75rem 1rem;
+  border-radius: 5px;
+}
+.studioPublish span {
+  flex: 1;
+}
+.brandMark {
+  width: 42px;
+  height: 42px;
+  object-fit: contain;
+}
+.hotelAnnouncement {
+  text-align: center;
+  padding: 0.6rem 4%;
+  background: #f6ead4;
+  color: #513b22;
+}
+.pauseBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+@media (max-width: 920px) {
+  .desk {
+    grid-template-columns: 166px minmax(0, 1fr);
+    width: 95%;
+    column-gap: 0.9rem;
+  }
+  .desk > .deskNav button {
+    padding: 0.45rem 0.5rem;
+  }
+  .galleryEditor {
+    grid-template-columns: 65px minmax(0, 1fr);
+  }
+  .galleryEditor .sortControls {
+    grid-column: 2;
+  }
+  .deskWorkspace .panel {
+    padding: 1rem;
+  }
+}
+@media (max-width: 700px) {
+  .desk {
+    display: block;
+    width: 92%;
+  }
+  .desk > .deskNav {
+    position: static;
+    display: flex;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    max-width: 100%;
+    margin-bottom: 1rem;
+  }
+  .desk > .deskNav button {
+    flex-shrink: 0;
+    white-space: nowrap;
+    min-height: 42px;
+  }
+  .deskWorkspace {
+    width: 100%;
+  }
+  .areaTitle {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+  .channelGrid {
+    grid-template-columns: repeat(auto-fit, minmax(105px, 1fr));
+  }
+  .channelCard {
+    padding: 0.75rem;
+  }
+  .channelCard > div {
+    flex-wrap: wrap;
+  }
+  .recordLine {
+    flex-wrap: wrap;
+  }
+  .galleryEditor .fields {
+    grid-template-columns: 1fr;
+  }
+  .deskQuick {
+    grid-template-columns: 1fr 1fr;
+  }
+  .cartLine {
+    gap: 0.4rem;
+  }
+  .desk .editFields {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media print {
+  body:has(.printOrder) * {
+    visibility: hidden;
+  }
+  body:has(.printOrder) .printOrder,
+  body:has(.printOrder) .printOrder * {
+    visibility: visible;
+  }
+  .printOrder {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    border: none !important;
+    padding: 1cm !important;
+  }
+  .noPrint,
+  .studioPublish {
+    display: none !important;
+  }
+}

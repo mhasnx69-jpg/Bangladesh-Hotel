@@ -1,0 +1,24 @@
+{
+  "folders": [
+    { "name": "Hotel Kollol", "path": "." }
+  ],
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "Run Hotel Kollol locally",
+        "type": "process",
+        "command": "npm",
+        "args": ["run", "local"],
+        "windows": {
+          "command": "cmd.exe",
+          "args": ["/d", "/c", "Start-Demo.cmd"]
+        },
+        "options": { "cwd": "${workspaceFolder:Hotel Kollol}" },
+        "group": { "kind": "build", "isDefault": true },
+        "presentation": { "reveal": "always", "panel": "dedicated" },
+        "problemMatcher": []
+      }
+    ]
+  }
+}

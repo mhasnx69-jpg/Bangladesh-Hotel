@@ -1,0 +1,155 @@
+[
+  {
+    "slug": "morning-at-the-courtyard",
+    "section": "dining",
+    "en": "Paratha breakfast",
+    "bn": "পরোটা দিয়ে সকালের নাশতা",
+    "bodyEn": "This sample breakfast pairs paratha, an omelette and dal with seasonal fruit and milk tea. The price shown is for testing one breakfast order.",
+    "bodyBn": "এই নমুনা নাশতায় পরোটা, অমলেট আর ডালের সঙ্গে আছে মৌসুমি ফল ও দুধ চা। এক জনের নাশতা অর্ডার করে দেখার জন্য নমুনা দাম দেওয়া হয়েছে।",
+    "price": 480
+  },
+  {
+    "slug": "coastal-fish-lunch",
+    "section": "dining",
+    "en": "Coastal fish lunch",
+    "bn": "দুপুরে মাছভাত",
+    "bodyEn": "A sample lunch plate of rice, fish in a light tomato gravy, greens and lime. Use the demo price to try an order. Ask the restaurant about today's fish and price when visiting.",
+    "bodyBn": "এই নমুনা পদে ভাতের সঙ্গে টমেটোর হালকা ঝোলে মাছ, শাক আর এক টুকরো লেবু। দেখানো দামে অর্ডার করে দেখতে পারেন। হোটেলে গেলে সেদিনের মাছ ও দাম রেস্তোরাঁয় জেনে নিন।",
+    "price": 790
+  },
+  {
+    "slug": "garden-khichuri",
+    "section": "dining",
+    "en": "Vegetable khichuri",
+    "bn": "সবজি খিচুড়ি",
+    "bodyEn": "This sample menu pairs vegetable khichuri with a crisp aubergine slice and pickle. The price is illustrative.",
+    "bodyBn": "নমুনা মেনুতে সবজি খিচুড়ির সঙ্গে আছে বেগুনভাজা আর আচার। এখানে নমুনা দাম দেখানো হয়েছে।",
+    "price": 540
+  },
+  {
+    "slug": "veranda-tea",
+    "section": "dining",
+    "en": "Afternoon tea",
+    "bn": "বিকেলের চা",
+    "bodyEn": "A sample tea set for one with ginger tea, two vegetable shingara and tamarind chutney. The displayed price is for the preview.",
+    "bodyBn": "নমুনা মেনুতে এক জনের জন্য আদা চায়ের সঙ্গে দুটো সবজির শিঙাড়া আর তেঁতুলের চাটনি রাখা হয়েছে। দামটি পরীক্ষা করে দেখার জন্য।",
+    "price": 260
+  },
+  {
+    "slug": "spa",
+    "section": "experiences",
+    "en": "Spa enquiry",
+    "bn": "স্পা সম্পর্কে জিজ্ঞাসা",
+    "bodyEn": "Try a sample enquiry with your preferred time. For an actual visit, ask reception which wellness services are currently offered and what they cost.",
+    "bodyBn": "আপনার পছন্দের সময় দিয়ে একটি নমুনা অনুরোধ পাঠিয়ে দেখতে পারেন। হোটেলে যাওয়ার আগে রিসেপশনে জেনে নিন তখন কী কী সেবা চালু থাকবে আর খরচ কত।",
+    "price": 0
+  },
+  {
+    "slug": "pool",
+    "section": "experiences",
+    "en": "Outdoor swimming pool",
+    "bn": "খোলা আকাশের নিচে সুইমিংপুল",
+    "bodyEn": "Hotel Kollol has an outdoor pool. Check with reception for opening hours and access details during your stay.",
+    "bodyBn": "হোটেল কল্লোলে খোলা আকাশের নিচে একটি সুইমিংপুল আছে। আপনার থাকার সময় পুল কখন খোলা থাকবে আর ব্যবহারের নিয়ম কী, রিসেপশনে জেনে নিন।",
+    "price": 0
+  },
+  {
+    "slug": "coastal-walk",
+    "section": "experiences",
+    "en": "A walk by the water",
+    "bn": "সৈকত ধরে হাঁটা",
+    "bodyEn": "Walk from Laboni Beach Point to the shore at your own pace. This is a self-guided outing. Check local beach notices before going close to the water.",
+    "bodyBn": "লাবণী বিচ পয়েন্ট থেকে তীর ধরে নিজের মতো হেঁটে আসতে পারেন। এটি নিজে ঘুরে দেখার পরিকল্পনা। পানির কাছে যাওয়ার আগে সৈকতের স্থানীয় নির্দেশনা দেখে নিন।",
+    "price": 0
+  },
+  {
+    "slug": "gatherings",
+    "section": "experiences",
+    "en": "Gatherings by the coast",
+    "bn": "উপকূলে ছোট আয়োজন",
+    "bodyEn": "The hotel offers meeting facilities. When enquiring, include your preferred date, group size and seating plan so the hotel can confirm the space and quote a price.",
+    "bodyBn": "হোটেলে সভা আয়োজনের ব্যবস্থা আছে। পছন্দের তারিখ, অতিথির সংখ্যা আর বসার ধরন জানিয়ে যোগাযোগ করলে হল খালি আছে কি না ও খরচ কত, জেনে নিতে পারবেন।",
+    "price": 0
+  },
+  {
+    "slug": "our-house",
+    "section": "about",
+    "en": "Hotel Kollol at Laboni Beach Point",
+    "bn": "লাবণী বিচ পয়েন্টে হোটেল কল্লোল",
+    "bodyEn": "Hotel Kollol by J&Z Group stands on Sea Beach Road in the Hotel Motel Zone of Cox's Bazar. Laboni Beach is a short walk away. The hotel lists family rooms, restaurants and an outdoor swimming pool. For reservations, call 01886-777711.",
+    "bodyBn": "কক্সবাজারের হোটেল-মোটেল জোনে সি বিচ রোডে হোটেল কল্লোল বাই জে অ্যান্ড জেড গ্রুপ। সেখান থেকে অল্প হাঁটলেই লাবণী সৈকত। হোটেলে পরিবারের জন্য কক্ষ, রেস্তোরাঁ আর সুইমিংপুল আছে। বুকিংয়ের জন্য ফোন করতে পারেন ০১৮৮৬-৭৭৭৭১১ নম্বরে।",
+    "price": 0
+  },
+  {
+    "slug": "a-slow-first-morning",
+    "section": "blog",
+    "en": "A slow first morning on the coast",
+    "bn": "উপকূলে প্রথম সকালের অবসর",
+    "bodyEn": "Keep the first morning free. Have breakfast, fill your water bottle and ask where to join the beach path. A short walk leaves the rest of the day open for lunch, a nap or another look at the water.",
+    "bodyBn": "প্রথম সকালটা সময়সূচির বাইরে রাখুন। নাশতা সেরে পানির বোতল ভরে নিন, তারপর সৈকতে যাওয়ার পথ জেনে বেরিয়ে পড়ুন। অল্প একটু হাঁটলেই দুপুরের খাবার, ঘুম কিংবা আবার সমুদ্র দেখার জন্য দিনের অনেকটা বাকি থাকবে।",
+    "price": 0
+  },
+  {
+    "slug": "rainy-afternoon",
+    "section": "blog",
+    "en": "When rain changes the afternoon",
+    "bn": "বিকেলের পরিকল্পনায় বৃষ্টি নামলে",
+    "bodyEn": "Move the afternoon tea indoors, pick a table near the veranda and give the rain time to pass. A notebook, a pack of cards or a book takes up little space in a bag and can fill a long coastal shower.",
+    "bodyBn": "বৃষ্টি নামলে বিকেলের চায়ের আসর ঘরে বসান। বারান্দার পাশের টেবিলে বসে একটু সময় দিন। ব্যাগে ছোট খাতা, এক প্যাকেট তাস কিংবা একটা বই থাকলে বর্ষার দীর্ঘ বিকেলটাও নিজের মতো কাটে।",
+    "price": 0
+  },
+  {
+    "slug": "packing-for-the-shore",
+    "section": "blog",
+    "en": "What to pack for a beach walk",
+    "bn": "সৈকতে হাঁটার ব্যাগে কী নেবেন",
+    "bodyEn": "Pack a refillable bottle, a hat and a dry pouch for your phone. Keep a small bag for wrappers and leave enough daylight for the walk back. Check local beach notices before going close to the water.",
+    "bodyBn": "পানি ভরার বোতল, টুপি আর ফোন শুকনো রাখার থলি সঙ্গে রাখুন। মোড়ক ফেলার জন্য ছোট ব্যাগ নিন। দিনের আলো থাকতে ফেরার মতো সময় হাতে রাখুন। পানির কাছে যাওয়ার আগে সৈকতের স্থানীয় নির্দেশনা দেখে নিন।",
+    "price": 0
+  },
+  {
+    "slug": "choose-a-room",
+    "section": "faq",
+    "en": "How do I find a room for my dates?",
+    "bn": "আমার তারিখে খালি কক্ষ কীভাবে দেখব?",
+    "bodyEn": "Choose your arrival date, departure date and guest count in the room search. Open a room to see its occupancy and price before continuing to guest details.",
+    "bodyBn": "কক্ষ খোঁজার ঘরে আসা ও যাওয়ার তারিখ আর অতিথির সংখ্যা দিন। পছন্দের কক্ষটি খুললে কত জন থাকতে পারবেন এবং ভাড়া কত, তা দেখে অতিথির তথ্য দেওয়ার ধাপে যেতে পারবেন।",
+    "price": 0
+  },
+  {
+    "slug": "food-allergies",
+    "section": "faq",
+    "en": "Can I ask about food allergies?",
+    "bn": "খাবারে অ্যালার্জি থাকলে কী করব?",
+    "bodyEn": "Tell the dining team which ingredients you need to avoid before placing an order. They can check the ingredients and preparation method with the kitchen.",
+    "bodyBn": "অর্ডার দেওয়ার আগে কোন উপকরণগুলো এড়িয়ে চলতে হবে, খাবার পরিবেশনকারীকে জানান। তিনি রান্নাঘর থেকে উপকরণ আর রান্নার পদ্ধতি জেনে দিতে পারবেন।",
+    "price": 0
+  },
+  {
+    "slug": "late-arrival",
+    "section": "faq",
+    "en": "What if I expect to arrive late?",
+    "bn": "পৌঁছাতে দেরি হলে কী করব?",
+    "bodyEn": "Include your expected arrival time with your booking. If your plans change, have your booking reference ready when you contact reception.",
+    "bodyBn": "বুকিং করার সময় কখন পৌঁছাবেন বলে ভাবছেন, তা লিখে দিন। পরে পরিকল্পনা বদলালে রিসেপশনে যোগাযোগের সময় বুকিং নম্বরটি হাতের কাছে রাখুন।",
+    "price": 0
+  },
+  {
+    "slug": "family-stays",
+    "section": "faq",
+    "en": "How do I choose a room for my family?",
+    "bn": "পরিবারের জন্য কক্ষ কীভাবে বেছে নেব?",
+    "bodyEn": "Compare the guest limit and bed arrangement on each room page. If you need an extra bed, check the available extras and total price before confirming.",
+    "bodyBn": "কক্ষের পাতায় কত জন থাকা যায় আর বিছানার ব্যবস্থা কেমন, মিলিয়ে দেখুন। বাড়তি বিছানা লাগলে বুকিং নিশ্চিত করার আগে অতিরিক্ত সুবিধার তালিকা ও মোট ভাড়া দেখে নিন।",
+    "price": 0
+  },
+  {
+    "slug": "demo-booking",
+    "section": "faq",
+    "en": "Can I use this preview to reserve a real stay?",
+    "bn": "এই নমুনা সাইটে কি সত্যিকারের কক্ষ বুক করা যায়?",
+    "bodyEn": "Bookings in this local preview are test records. Use sample contact details while exploring. To reserve a real room at Hotel Kollol, call the hotel on 01886-777711.",
+    "bodyBn": "লোকাল সাইটে বুকিং করলে পরীক্ষার জন্য একটি রেকর্ড তৈরি হয়। দেখে নেওয়ার সময় নমুনা যোগাযোগের তথ্য ব্যবহার করুন। হোটেল কল্লোলে সত্যিকারের কক্ষ বুক করতে হোটেলের ০১৮৮৬-৭৭৭৭১১ নম্বরে ফোন করুন।",
+    "price": 0
+  }
+]

@@ -1,0 +1,16 @@
+.hotel
+.claude
+.vscode
+.env*
+image-originals
+test-results
+playwright-report
+restored-hotel
+**/*.pem
+**/*.key
+**/*.kbackup
+**/*.dump
+**/*.zip
+**/owner-setup.json
+**/owner-invite.json
+**/secret

@@ -1,0 +1,33 @@
+.rateChoice {
+  min-width: 0;
+  padding: 0 0 1.1rem;
+  margin: 0 0 1rem;
+  border: 0;
+  border-bottom: 1px solid var(--line);
+}
+.rateChoice legend { font: 400 1.65rem var(--serif); color: var(--deep); }
+.rateChoice > p, .planEditor > p, .rateTerms { font-size: .9rem; line-height: 1.6; color: var(--mute); }
+.rateChoice .rateOption {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: .8rem;
+  align-items: baseline;
+  padding: .9rem 1rem;
+  margin: .65rem 0;
+  border: 1px solid var(--line);
+  border-radius: .55rem;
+  background: var(--paper);
+  cursor: pointer;
+}
+.rateChoice .rateOption:focus-within { outline: 2px solid var(--sea); outline-offset: 2px; }
+.rateChoice .chosen { border-color: var(--sea); background: #edf4ef; }
+.rateChoice input[type=radio] { width: 1rem; height: 1rem; margin: 0; accent-color: var(--sea); }
+.rateOption span { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .25rem .5rem; }
+.rateOption strong { overflow-wrap: anywhere; color: var(--deep); }
+.rateOption b { font-variant-numeric: tabular-nums; }
+.rateOption small { grid-column: 1/-1; font-weight: normal; font-size: .85rem; line-height: 1.45; color: var(--mute); }
+.rateTerms strong { color: var(--deep); }
+@media (max-width: 480px) {
+  .rateOption span { grid-template-columns: 1fr; }
+}
+
