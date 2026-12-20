@@ -642,7 +642,7 @@ function StaffDesk({ ui }: { ui: Ui }) {
       : []),
     ...(front || money ? ['Reservations'] : []),
     ...(desk.physicalRooms ? ['Room board'] : []),
-    ...(manage ? ['Inventory', 'Offers', 'Website', 'Settings', 'Staff'] : []),
+    ...(manage ? ['Inventory', 'Offers', 'Website'] : []),...(['owner','manager'].includes(role) ? ['Settings', 'Staff'] : []),
     ...(manage || ['marketing', 'restaurant'].includes(role)
       ? ['Content']
       : []),
@@ -960,7 +960,7 @@ function StaffDesk({ ui }: { ui: Ui }) {
                     'maintenance',
                     'restaurant',
                     'marketing',
-                    ...(role === 'owner' ? ['accounts', 'manager'] : []),
+                    ...(role === 'owner' ? ['admin', 'accounts', 'manager'] : []),
                   ],
                 ],
               ]}
