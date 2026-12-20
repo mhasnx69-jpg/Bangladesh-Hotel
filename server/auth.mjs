@@ -277,7 +277,7 @@ export async function inviteStaff(tx, user, p) {
   )
   return { ticket: token }
 }
-export async function auth(op, p, req, res, user) {
+export async function verifySensitive(tx,user,p){const me=await tx.one('select * from staff where id=$1 and active',[user?.id]);insist(me&&me.factor,'Authenticator must be set up for this action.',403);insist(await verifyPassword(p?.currentPassword,me.hash),'Current password is wrong.',401);const counter=await verifyFactor(me,p?.code);insist(counter!==null,'Authenticator code is wrong.',401);await tx.q('update staff set last_counter=$2 where id=$1',[me.id,counter]);return me}export async function inviteOwner(tx,user,p){insist(user?.role==='owner','Only the super admin can hand over ownership.',403);await verifySensitive(tx,user,p);r admin can hand over ownership.',403);const em=email(p?.email);insist(em!==user.email.toLowerCase(),'The new owner must be a different email.');await tx.q("delete from staff where role='owner' and hash is null and invite_hash is not null");const ticket=randomBytes(32).toString('hex');const existing=await tx.one('select id,hash from staff where email=$1',[em]);insist(!existing||!existing.hash,'That email already has an account. Use a new email for the buyer.');if(existing)await tx.q("update staff set role='owner',active=true,hash=null,factor=null,last_counter=0,invite_hash=$2,invite_expiry=now()+interval '7 days' where id=$1",[existing.id,hash(ticket)]);else await tx.q("insert into staff(id,email,role,invite_hash,invite_expiry)values($1,$2,'owner',$3,now()+interval '7 days')",[uid(),em,hash(ticket)]);await audit(tx,user,'owner.invite',em);return{ticket,email:em,expiresInDays:7}}export async function auth(op, p, req, res, user) {
   if (op === 'otpSend') return deliverOTP(p.email)
   if (op === 'otpVerify') return verifyOTP(p, res)
   if (op === 'logout') {
@@ -345,7 +345,7 @@ export async function auth(op, p, req, res, user) {
       return { ok: true }
     })
   }
-  if (op === 'staffLogin') {
+  if(['changePassword','changeEmail','factorResetSelf'].includes(op)){insist(user,'Sign in first.',401);return privileged(async tx=>{const me=await tx.one('select * from staff where id=$1 and active',[user.id]);insist(me,'Account not found.',401);insist(await verifyPassword(p.currentPassword,me.hash),'Current password is wrong.',401);insist(me.factor,'Authenticator must be set up for this action.',403);const counter=await verifyFactor(me,p.code);insist(counter!==null,'Authenticator code is wrong.',401);await tx.q('update staff set last_counter=$2 where id=$1',[me.id,counter]);if(op==='changePassword'){insist(typeof p.newPassword==='string'&&p.newPassword.length>=12&&p.newPassword.length<=200,'New password must be at least 12 characters.');await tx.q('update staff set hash=$2 where id=$1',[me.id,await passwordHash(p.newPassword)]);await audit(tx,me,'staff.password_change',me.email)}else if(op==='changeEmail'){const em=email(p.newEmail);insist(em!==me.email,'Enter a different email.');const taken=await tx.one('select id from staff where email=$1',[em]);insist(!taken,'That email is already in use.');await tx.q('update staff set email=$2 where id=$1',[me.id,em]);await audit(tx,me,'staff.email_change',em)}else{await tx.q('update staff set factor=null,last_counter=0 where id=$1',[me.id]);await audit(tx,me,'staff.factor_reset_self',me.email)}return{ok:true}})}if (op === 'staffLogin') {
     const address = email(p.email)
     await throttle('staff:' + address, 8, 900)
     const member = await privileged((tx) =>
