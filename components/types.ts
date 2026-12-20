@@ -18,7 +18,7 @@ export type Room = {
   active: boolean
   seasonRate: number
   seasonFrom: string
-  seasonTo: string
+  seasonTo: string;amenities?:string[];amenitiesBn?:string[]
 }
 export type Article = {
   slug: string
