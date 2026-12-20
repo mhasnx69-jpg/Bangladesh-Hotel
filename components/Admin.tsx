@@ -248,6 +248,72 @@ function Editor({
     </form>
   )
 }
+function FactorSetup({ ui }: { ui: Ui }) {
+  const { t } = ui,
+    [state, setState] = useState('loading'),
+    [qr, setQr] = useState(''),
+    [secret, setSecret] = useState(''),
+    [msg, setMsg] = useState(''),
+    [busy, setBusy] = useState(false)
+  useEffect(() => {
+    api('factorSetupStart', { check: true })
+      .then((r: any) => setState(r.enabled ? 'hidden' : 'needed'))
+      .catch(() => setState('hidden'))
+  }, [])
+  if (state === 'loading' || state === 'hidden') return null
+  async function start() {
+    setBusy(true)
+    setMsg('')
+    try {
+      const r: any = await api('factorSetupStart', {})
+      setQr(r.qr || '')
+      setSecret(r.secret || '')
+      setState('setup')
+    } catch (e) {
+      setMsg(readable(e))
+    } finally {
+      setBusy(false)
+    }
+  }
+  async function finish(e: FormEvent<HTMLFormElement>) {
+    e.preventDefault()
+    setBusy(true)
+    setMsg('')
+    const d = Object.fromEntries(new FormData(e.currentTarget))
+    try {
+      await api('factorSetupFinish', { code: d.code })
+      setState('done')
+      setQr('')
+      setSecret('')
+    } catch (err) {
+      setMsg(readable(err))
+    } finally {
+      setBusy(false)
+    }
+  }
+  return (
+    <section className="panel" style={{ marginBottom: 16 }}>
+      <h2>{t('Authenticator security', 'অথেন্টিকেটর নিরাপত্তা')}</h2>
+      {state === 'done' ? (
+        <p>{t('Authenticator enabled. Future sign-ins need your password and a 6-digit code.', 'অথেন্টিকেটর চালু হয়েছে। এখন থেকে লগইনে পাসওয়ার্ড ও ৬ অঙ্কের কোড লাগবে।')}</p>
+      ) : state === 'needed' ? (
+        <>
+          <p>{t('Set up an authenticator app so sign-in needs a 6-digit code as well as your password.', 'অথেন্টিকেটর অ্যাপ সেট আপ করুন, যাতে লগইনে পাসওয়ার্ডের পাশাপাশি ৬ অঙ্কের কোড লাগে।')}</p>
+          <button className="button" disabled={busy} onClick={start}>{t('Set up authenticator', 'অথেন্টিকেটর সেট আপ করুন')}</button>
+        </>
+      ) : (
+        <form onSubmit={finish}>
+          <p>{t('Scan this QR code with your authenticator app, then enter the 6-digit code.', 'অথেন্টিকেটর অ্যাপ দিয়ে এই QR কোড স্ক্যান করুন, তারপর ৬ অঙ্কের কোড দিন।')}</p>
+          {qr && <img src={qr} alt={t('Authenticator QR code', 'অথেন্টিকেটর QR কোড')} width={240} height={240} />}
+          <p>{t('Or enter this setup key manually:', 'অথবা এই সেটআপ কী ম্যানুয়ালি দিন:')} <strong>{secret}</strong></p>
+          <label>{t('Authenticator code', 'অথেন্টিকেটর কোড')}<input name="code" inputMode="numeric" autoComplete="one-time-code" required /></label>
+          <button className="button" disabled={busy}>{t('Enable authenticator', 'অথেন্টিকেটর চালু করুন')}</button>
+        </form>
+      )}
+      {msg && <p role="alert">{msg}</p>}
+    </section>
+  )
+}
 function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
   const { t } = ui,
     [enroll, setEnroll] = useState(false),
