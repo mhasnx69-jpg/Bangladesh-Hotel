@@ -336,7 +336,7 @@ export function RoomCard({
             </small>
           </span>
           <Link prefetch={false} className="textlink" href={'/rooms/' + room.id + query}>
-            <span>{site.channels.online?t('Check availability for your dates','তারিখ অনুযায়ী availability দেখুন'):t('Call reception to book this room','বুক করতে রিসেপশনে কল করুন')}{(room.amenities?.length||room.amenitiesBn?.length)?' · '+t((room.amenities||[]).slice(0,3).join(', '),(room.amenitiesBn||[]).slice(0,3).join(', ')):''}</span>{t('View room', 'রুম দেখুন')} <ArrowUpRight size={15} />
+            <span>{ui.site.channels.online?t('Check availability for your dates','তারিখ অনুযায়ী availability দেখুন'):t('Call reception to book this room','বুক করতে রিসেপশনে কল করুন')}{(room.amenities?.length||room.amenitiesBn?.length)?' · '+t((room.amenities||[]).slice(0,3).join(', '),(room.amenitiesBn||[]).slice(0,3).join(', ')):''}</span>{t('View room', 'রুম দেখুন')} <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>
