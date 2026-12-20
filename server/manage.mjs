@@ -6,7 +6,7 @@ const deny=()=>fail('You do not have permission for this action.',403);
 const str=(v,max)=>typeof v==='string'&&v.trim().length>0&&v.trim().length<=max?v.trim():null;
 const list=v=>Array.isArray(v)&&v.length<=30&&v.every(x=>typeof x==='string'&&x.trim()&&x.trim().length<=80)?v.map(x=>x.trim()):null;
 const emailOk=v=>typeof v==='string'&&v.length<=160&&/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
-export async function manageAction(tx,action,data,user){const query=tx.query,one=tx.one;
+export async function manageAction(tx,action,data,user){const query=tx.q,one=tx.one;
  const role=user?.role;
  const canManage=['owner','manager','admin'].includes(role);
  if(action==='roomExtras'){
