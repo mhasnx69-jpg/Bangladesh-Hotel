@@ -91,7 +91,7 @@ export async function desk(u) {
         "select id,details->>'name' as name from bookings where status='in_house' order by id"
       )
     )
-  return data
+  if(u.role==='admin'){delete data.propertySettings;delete data.sales;delete data.staff;delete data.audit;delete data.channels}return data
 }
 async function staffAccess(u, id, d) {
   permit(u, 'owner')
@@ -115,7 +115,7 @@ export async function admin(u, p) {
   team(u)
   const action = text(p.action),
     id = String(p.id || '').slice(0, 80),
-    d = p.data || {}
+    d = p.data || {};if(u.role==='admin'&&['settings','invite','staffAccess','disableStaff','sales','backup','backupVerify','integrations','channelSync'].includes(action))insist(false,'Admins cannot access settings, staff, backup or database tools.',403);if(action==='invite'&&['admin','owner'].includes(d.role))permit(u,'owner');if(['roomExtras','roomDelete','physicalSave','physicalDelete','physicalList','contentDelete','staffList','factorReset','ownerHandover','backupExport'].includes(action))return privileged(tx=>manageAction(tx,action,d,u))
   if (action === 'integrations') return { ...await channelBoard(u), backups: u.role==='owner' ? await listBackups(u) : [] }
   if (action === 'mapRoom') return mapRoom(u,d)
   if (action === 'syncStock') { permit(u,'owner','manager'); return syncStock(d.provider,d.from,d.days) }
@@ -137,7 +137,7 @@ export async function admin(u, p) {
   if (action === 'orderUpdate') return updateOrder(u, id, d)
   if (action === 'refund') return refund(u, id)
   if (action === 'manual') {
-    permit(u, 'owner', 'manager', 'reception')
+    permit(u, 'owner', 'manager', 'admin', 'reception')
     return hold(u, d, true)
   }
   if (action === 'status') return changeStatus(u, d)
@@ -222,7 +222,7 @@ export async function admin(u, p) {
         seasonFrom: span.from,
         seasonTo: span.to,
         bed: text(d.bed),
-        bedBn: text(d.bedBn),
+        bedBn: text(d.bedBn),amenities:Array.isArray(d.amenities)?d.amenities.filter(x=>typeof x==='string'&&x.trim()&&x.length<=80).slice(0,30).map(x=>x.trim()):(prev?.amenities||[]),amenitiesBn:Array.isArray(d.amenitiesBn)?d.amenitiesBn.filter(x=>typeof x==='string'&&x.trim()&&x.length<=80).slice(0,30).map(x=>x.trim()):(prev?.amenitiesBn||[]),
         active: d.active === true,
       }
       if (prev && data.units < prev.data.units)
@@ -346,13 +346,13 @@ export async function admin(u, p) {
       )
       insist(r, 'Request unavailable', 404)
     } else if (action === 'moderate') {
-      permit(u, 'owner', 'manager', 'marketing')
+      permit(u, 'owner', 'manager', 'admin', 'marketing')
       await tx.q('update reviews set published=$2 where id=$1', [
         id,
         d.published === true,
       ])
     } else if (action === 'inbox') {
-      permit(u, 'owner', 'manager', 'reception')
+      permit(u, 'owner', 'manager', 'admin', 'reception')
       await tx.q("update enquiries set status='closed' where id=$1", [id])
     } else if (action === 'note') {
       const category = z
