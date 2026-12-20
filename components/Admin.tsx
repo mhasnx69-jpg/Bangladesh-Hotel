@@ -308,8 +308,8 @@ function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
             : t('Staff sign in', 'স্টাফ লগইন')}
         </h1>
         {!enroll && <p>{ui.site.demo
-          ? t('First Super Admin sign-in? Enter the configured email and password, then connect your authenticator.', 'প্রথম লগইনে ইমেইল ও পাসওয়ার্ড দিন। এরপর আপনার অথেন্টিকেটর যুক্ত করুন।')
-          : t('Enter your password and a fresh six-digit authenticator code. For a new invitation, select Set up staff access.', 'পাসওয়ার্ড ও অথেন্টিকেটরের নতুন ছয় অঙ্কের কোড দিন। আমন্ত্রণ পেলে স্টাফ অ্যাকাউন্ট চালু করুন।')}</p>}
+          ? t('First Super Admin sign-in? Enter the configured email and password.', 'প্রথম লগইনে ইমেইল ও পাসওয়ার্ড দিন। এরপর আপনার অথেন্টিকেটর যুক্ত করুন।')
+          : t('Enter your email and password. For a new invitation, select Set up staff access.', 'ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। নতুন আমন্ত্রণ থাকলে স্টাফ অ্যাকাউন্ট চালু করুন বেছে নিন।')}</p>}
         <form className="form" onSubmit={submit}>
           {enroll && !factor ? (
             <>
