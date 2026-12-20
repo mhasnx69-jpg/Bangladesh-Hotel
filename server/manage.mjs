@@ -80,7 +80,7 @@ export async function manageAction(tx,action,data,user){const query=tx.q,one=tx.
   if(!emailOk(email)||!name||password.length<12||password.length>200)return bad('Enter the new owner name, valid email and a password of at least 12 characters.');
   if(email===String(user.email||'').toLowerCase())return bad('The new owner must be a different account.');
   const salt=randomBytes(16).toString('hex');const passwordHash=salt+'.'+(await promisify(scrypt)(password,salt,64)).toString('hex');
-  await query('insert into hotel.staff(id,email,role,active,hash,factor) values($1,$2,'owner',true,$3,null) on conflict(email) do update set role='owner',active=true,hash=excluded.hash,factor=null',['staff-'+Date.now().toString(36),email,passwordHash]);
+  await query("insert into hotel.staff(id,email,role,active,hash,factor) values($1,$2,'owner',true,$3,null) on conflict(email) do update set role='owner',active=true,hash=excluded.hash,factor=null",['staff-'+Date.now().toString(36),email,passwordHash]);
   await query("update hotel.staff set role='admin' where lower(email)=$1",[String(user.email||'').toLowerCase()]);
   return json({ok:true});
  }
