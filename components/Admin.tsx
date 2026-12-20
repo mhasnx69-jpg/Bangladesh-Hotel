@@ -4,7 +4,7 @@ import { Integrations } from './Integrations'
 import { RoomBoard, CheckIn } from './RoomBoard'
 import { StayBill } from './StayBill'
 import { WebsiteStudio } from './WebsiteStudio'
-import { StaffOverview } from './StaffOverview'
+import { StaffOverview } from './StaffOverview';import ManageTools from './ManageTools'
 import { ArrivalsToday, OccupancyChart } from './DeskCharts'
 import { MarketingStudio } from './MarketingStudio'
 import { Brand } from './Property'
@@ -602,7 +602,7 @@ function StaffDesk({ ui }: { ui: Ui }) {
       document.removeEventListener('visibilitychange', check)
     }
   }, [desk])
-  const manage = ['owner', 'manager'].includes(role),
+  const manage = ['owner', 'manager', 'admin'].includes(role),
     front = manage || role === 'reception',
     money = role === 'owner' || role === 'accounts'
   const perform: Do = async (action, id = '', data = {}) => {
@@ -796,7 +796,7 @@ function StaffDesk({ ui }: { ui: Ui }) {
         </p>
       )}
       <div className="deskWorkspace">
-          <FactorSetup ui={ui} />
+          <FactorSetup ui={ui} /><ManageTools tab={tab} role={role} rooms={desk.allRooms||site.rooms} desk={desk} perform={async(a:string,d:any)=>{const r=await api('admin',{action:a,data:d});await load();return r}} upload={upload} setRoom={(id:string)=>setSel(id)} />
         {tab === 'Sales control' && <SalesControl {...commerceProps} />}
         {tab === 'Orders' && <Orders {...commerceProps} />}
         {tab === 'Website' && <WebsiteStudio {...commerceProps} />}
