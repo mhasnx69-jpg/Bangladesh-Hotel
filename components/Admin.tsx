@@ -309,7 +309,7 @@ function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
         </h1>
         {!enroll && <p>{ui.site.demo
           ? t('First Super Admin sign-in? Enter the configured email and password.', 'প্রথম লগইনে ইমেইল ও পাসওয়ার্ড দিন। এরপর আপনার অথেন্টিকেটর যুক্ত করুন।')
-          : t('Enter your email and password. For a new invitation, select Set up staff access.', 'ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। নতুন আমন্ত্রণ থাকলে স্টাফ অ্যাকাউন্ট চালু করুন বেছে নিন।')}</p>}
+          : t('Enter your email, password and authenticator code. For a new invitation, select Set up staff access.', 'ইমেইল ও পাসওয়ার্ড দিয়ে লগইন করুন। নতুন আমন্ত্রণ থাকলে স্টাফ অ্যাকাউন্ট চালু করুন বেছে নিন।')}</p>}
         <form className="form" onSubmit={submit}>
           {enroll && !factor ? (
             <>
@@ -352,6 +352,16 @@ function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
                   required
                 />
               </label>
+              {!enroll && (
+                <label>
+                  {t('Authenticator code', 'অথেন্টিকেটর কোড')}
+                  <input
+                    name="code"
+                    inputMode="numeric"
+                    autoComplete="one-time-code"
+                  />
+                </label>
+              )}
               </>
           )}
           <button className="button" disabled={busy}>
@@ -720,6 +730,7 @@ function StaffDesk({ ui }: { ui: Ui }) {
         </p>
       )}
       <div className="deskWorkspace">
+          <FactorSetup ui={ui} />
         {tab === 'Sales control' && <SalesControl {...commerceProps} />}
         {tab === 'Orders' && <Orders {...commerceProps} />}
         {tab === 'Website' && <WebsiteStudio {...commerceProps} />}
