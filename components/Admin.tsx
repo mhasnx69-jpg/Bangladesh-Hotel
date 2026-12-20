@@ -316,8 +316,8 @@ function FactorSetup({ ui }: { ui: Ui }) {
 }
 function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
   const { t } = ui,
-    [enroll, setEnroll] = useState(false),
-    [ticket, setTicket] = useState(''),
+    [enroll, setEnroll] = useState(()=>typeof location!=='undefined'&&new URLSearchParams(location.search).has('ticket')),
+    [ticket, setTicket] = useState(()=>typeof location==='undefined'?'':new URLSearchParams(location.search).get('ticket')||''),
     [factor, setFactor] = useState(''),
     [email, setEmail] = useState(''),
     [boundEmail, setBoundEmail] = useState(false),
