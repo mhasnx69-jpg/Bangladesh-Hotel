@@ -43,6 +43,8 @@ export async function guard(req, op) {
     staffLogin: 15,
     enrollStart: 16,
     enrollFinish: 12,
+    factorSetupStart: 16,
+    factorSetupFinish: 12,
     hold: 25,
     enquiry: 15,
     search: 240,
