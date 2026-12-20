@@ -265,7 +265,7 @@ function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
     try {
       if (enroll && !factor) {
         const r = await api('enrollStart', { ticket: ticket.trim() })
-        setFactor(r.secret)
+        setFactor('ready')
         setEmail(r.email || '')
         setBoundEmail(Boolean(r.email))
       } else {
@@ -277,7 +277,7 @@ function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
         if (result.setup) {
           setEnroll(true)
           setTicket(result.ticket)
-          setFactor(result.secret)
+          setFactor('ready')
         } else await on()
       }
     } catch (e) {
@@ -331,16 +331,6 @@ function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
             </>
           ) : (
             <>
-              {factor && (
-                <p className="notice">
-                  {t(
-                    'Add a time-based account in your authenticator using this setup key.',
-                    'এই সেটআপ কী দিয়ে অথেন্টিকেটরে টাইম-বেসড অ্যাকাউন্ট যোগ করুন।'
-                  )}
-                  <br />
-                  <code className="break">{factor}</code>
-                </p>
-              )}
               <label>
                 {t('Staff email', 'স্টাফ ইমেইল')}
                 <input
@@ -362,18 +352,7 @@ function Login({ ui, on }: { ui: Ui; on: () => Promise<void> }) {
                   required
                 />
               </label>
-              <label>
-                {t('Authenticator code', 'অথেন্টিকেটর কোড')}
-                <input
-                  name="code"
-                  autoComplete="one-time-code"
-                  inputMode="numeric"
-                  pattern="[0-9]{6}"
-                  required={enroll || !ui.site.demo}
-                  maxLength={6}
-                />
-              </label>
-            </>
+              </>
           )}
           <button className="button" disabled={busy}>
             {enroll ? t('Continue', 'এগিয়ে যান') : t('Sign in', 'লগইন')}
