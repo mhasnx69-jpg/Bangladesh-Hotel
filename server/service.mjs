@@ -74,6 +74,8 @@ export async function run(op, p, req, res) {
       'enrollStart',
       'enrollFinish',
       'staffLogin',
+        'factorSetupStart',
+        'factorSetupFinish',
     ].includes(op)
   )
     return auth(op, p, req, res, user)
