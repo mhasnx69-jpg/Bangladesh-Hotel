@@ -11,6 +11,7 @@ import {
 import { promisify } from 'node:util'
 import { mkdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
+import QRCode from 'qrcode'
 import { privileged, privateDir } from './db.mjs'
 import {
   email,
@@ -309,6 +310,39 @@ export async function auth(op, p, req, res, user) {
     if (op === 'enrollStart') return result
     writeCookie(res, result.token, result.age)
     return { ok: true }
+  }
+  if (op === 'factorSetupStart' || op === 'factorSetupFinish') {
+    insist(user?.id && user.role !== 'guest', 'Access denied', 403)
+    return privileged(async (tx) => {
+      const member = await tx.one(
+        'select id,email,hash,factor from staff where id=$1 and active',
+        [user.id],
+      )
+      insist(member, 'Access denied', 403)
+      insist(!member.factor, 'Authenticator already enabled', 409)
+      const secret = await factorFor('setup|' + member.id + '|' + member.hash)
+      if (op === 'factorSetupStart') {
+        const url =
+          'otpauth://totp/' +
+          encodeURIComponent('Hotel Kollol:' + member.email) +
+          '?secret=' + secret + '&issuer=' + encodeURIComponent('Hotel Kollol') +
+          '&algorithm=SHA1&digits=6&period=30'
+        return {
+          email: member.email,
+          secret,
+          qr: await QRCode.toDataURL(url, { width: 240, margin: 1 }),
+        }
+      }
+      await throttle('factor:' + member.id, 8, 900)
+      const counter = verifyFactor(secret, p.code)
+      insist(counter !== undefined, 'Check the authenticator code', 401)
+      await tx.q(
+        'update staff set factor=$2,last_counter=$3 where id=$1 and active and factor is null',
+        [member.id, await sealFactor(secret), counter],
+      )
+      await tx.audit('staff.factor_enabled', member.id)
+      return { ok: true }
+    })
   }
   if (op === 'staffLogin') {
     const address = email(p.email)
