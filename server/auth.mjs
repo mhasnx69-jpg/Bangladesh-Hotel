@@ -319,6 +319,7 @@ export async function auth(op, p, req, res, user) {
         [user.id],
       )
       insist(member, 'Access denied', 403)
+      if (p.check) return { enabled: !!member.factor }
       insist(!member.factor, 'Authenticator already enabled', 409)
       const secret = await factorFor('setup|' + member.id + '|' + member.hash)
       if (op === 'factorSetupStart') {
