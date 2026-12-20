@@ -49,7 +49,7 @@ export function dates(a, b) {
 }
 export const roles = [
   'owner',
-  'manager',
+  'admin','manager',
   'reception',
   'accounts',
   'housekeeping',
