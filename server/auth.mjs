@@ -145,7 +145,7 @@ export async function session(req) {
     if (!current || ['visitor','guest'].includes(current.kind)) return current
     if (current.kind !== 'staff') return null
     return tx.one(`update sessions s set last_seen=now() from staff f
-      where s.id=$1 and s.kind='staff' and s.actor_id=f.id and f.active and f.factor is not null
+      where s.id=$1 and s.kind='staff' and s.actor_id=f.id and f.active
       and s.expires>now() and s.last_seen>now()-interval '20 minutes'
       returning f.id, f.role as kind`, [key])
   })
@@ -288,24 +288,20 @@ export async function auth(op, p, req, res, user) {
     return { ok: true }
   }
   if (op === 'enrollStart' || op === 'enrollFinish') {
-    const secret = await factorFor(text(p.ticket, 48, 96))
     const result = await privileged(async (tx) => {
       const member = await invitation(p.ticket, tx)
-      if (op === 'enrollStart') return { secret, email: member.email }
-      const address = member.email || email(p.email),
-        counter = verifyFactor(secret, p.code)
-      insist(counter !== undefined, 'Check the authenticator code', 401)
-      const encoded = member.hash || await passwordHash(text(p.password, 12, 128)),
-        encrypted = await sealFactor(secret)
+      if (op === 'enrollStart') return { email: member.email }
+      const address = member.email || email(p.email)
+      const encoded = member.hash || await passwordHash(text(p.password, 12, 128))
       if (member.bootstrap)
         await tx.q(
-          "insert into staff(id,email,role,hash,factor,last_counter) values($1,$2,'owner',$3,$4,$5)",
-          [member.id, address, encoded, encrypted, counter]
+          "insert into staff(id,email,role,hash,factor,last_counter) values($1,$2,'owner',$3,null,0)",
+          [member.id, address, encoded]
         )
       else
         await tx.q(
-          'update staff set hash=$2,factor=$3,last_counter=$4,invite_hash=null,invite_expiry=null where id=$1',
-          [member.id, encoded, encrypted, counter]
+          'update staff set hash=$2,factor=null,last_counter=0,invite_hash=null,invite_expiry=null where id=$1',
+          [member.id, encoded]
         )
       await tx.audit('staff.enrolled', member.id)
       return issue(tx, member.id, 'staff')
@@ -324,15 +320,6 @@ export async function auth(op, p, req, res, user) {
       text(p.password, 1, 128),
       member?.hash?.split('.')[0] || '00000000000000000000000000000000'
     )
-    // Password verification is required before revealing an initial TOTP enrollment key.
-    if (!hosted() && member?.role === 'owner' && member.hash && !member.factor && safe(encoded, member.hash)) {
-      const ticket = randomBytes(32).toString('hex')
-      const pending = await privileged(tx => tx.one(
-        "update staff set invite_hash=$2,invite_expiry=now()+interval '10 minutes' where id=$1 and active and factor is null and hash=$3 returning id",
-        [member.id,hash(ticket),encoded]))
-      insist(pending, 'Sign in again', 409)
-      return { setup: true, ticket, secret: await factorFor(ticket) }
-    }
     const counter = member?.factor
       ? verifyFactor(
           await openFactor(member.factor),
@@ -340,17 +327,17 @@ export async function auth(op, p, req, res, user) {
           member.last_counter
         )
       : undefined
-    if (!member?.hash || !safe(encoded, member.hash) || counter === undefined) {
+    if (!member?.hash || !safe(encoded, member.hash) || (member.factor && counter === undefined)) {
       if (member) await privileged(tx => tx.audit('staff.login_failed', member.id))
       insist(false, 'Invalid credentials or already-used code', 401)
     }
     const s = await privileged(async (tx) => {
-      const claimed = await tx.one(
+      const claimed = !member.factor || await tx.one(
         'update staff set last_counter=$1 where id=$2 and active and last_counter<$1 and hash=$3 and factor=$4 and role=$5 returning id',
         [counter, member.id, encoded, member.factor, member.role]
       )
       insist(claimed, 'Code already used', 401)
-      // A fresh MFA login revokes previous staff sessions, including those on shared desks.
+      // A fresh staff login revokes previous staff sessions, including those on shared desks.
       await tx.q("delete from sessions where kind='staff' and actor_id=$1", [member.id])
       await tx.audit('staff.login', member.id)
       return issue(tx, member.id, 'staff')
