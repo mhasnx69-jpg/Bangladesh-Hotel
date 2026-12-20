@@ -115,7 +115,7 @@ export async function admin(u, p) {
   team(u)
   const action = text(p.action),
     id = String(p.id || '').slice(0, 80),
-    d = p.data || {};if(u.role==='admin'&&['settings','invite','staffAccess','disableStaff','sales','backup','backupVerify','integrations','channelSync'].includes(action))insist(false,'Admins cannot access settings, staff, backup or database tools.',403);if(action==='invite'&&['admin','owner'].includes(d.role))permit(u,'owner');if(['roomExtras','roomDelete','physicalSave','physicalDelete','physicalList','contentDelete','staffList','factorReset','ownerHandover','backupExport'].includes(action))return privileged(tx=>manageAction(tx,action,d,u))
+    d = p.data || {};if(u.role==='admin'&&['settings','invite','staffAccess','disableStaff','sales','backup','backupVerify','integrations','channelSync'].includes(action))insist(false,'Admins cannot access settings, staff, backup or database tools.',403);if(action==='invite'&&['admin','owner'].includes(d.role))permit(u,'owner');if(['roomExtras','roomDelete','physicalSave','physicalDelete','physicalList','contentDelete','staffList','factorReset','ownerInvite','ownerInviteStatus','ownerInviteCancel','backupExport'].includes(action))return privileged(tx=>manageAction(tx,action,d,u))
   if (action === 'integrations') return { ...await channelBoard(u), backups: u.role==='owner' ? await listBackups(u) : [] }
   if (action === 'mapRoom') return mapRoom(u,d)
   if (action === 'syncStock') { permit(u,'owner','manager'); return syncStock(d.provider,d.from,d.days) }
