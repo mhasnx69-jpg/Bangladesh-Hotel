@@ -1,4 +1,4 @@
-import { settle } from './folio.mjs'
+import { settle } from './folio.mjs';import { manageAction } from './manage.mjs'
 import { roomBoard, roomDeskRoles, updatePhysicalRoom } from './room-desk.mjs'
 import { saveAppearance } from './appearance.mjs'
 import { editSales, salesSettings } from './sales.mjs'
@@ -40,7 +40,7 @@ function windowOf(d) {
 }
 export async function desk(u) {
   team(u)
-  const managed = ['owner', 'manager'].includes(u.role)
+  const managed = ['owner', 'manager', 'admin'].includes(u.role);const sensitive = managed && u.role !== 'admin'
   const data = await withIdentity(u, async (tx) => ({
     bookings: await tx.q(
       "select id,email,room,arrival::text,departure::text,guests,case when status='hold' and expires<=now() then 'expired' else status end as status,quote,details,source from bookings order by created desc limit 500"
@@ -142,7 +142,7 @@ export async function admin(u, p) {
   }
   if (action === 'status') return changeStatus(u, d)
   if (action === 'invite') {
-    permit(u, 'owner', 'manager')
+    permit(u, 'owner', 'manager', 'admin')
     return privileged(async (tx) => {
       const v = await inviteStaff(tx, u, d)
       await tx.audit('staff.invite.' + u.id, d.role)
@@ -163,7 +163,7 @@ export async function admin(u, p) {
     })
   }
   if (action === 'block') {
-    permit(u, 'owner', 'manager')
+    permit(u, 'owner', 'manager', 'admin')
     const { arrival, departure } = dates(d.arrival, d.departure),
       units = integer(d.units, 1, 999)
     return privileged(async (tx) => {
@@ -189,7 +189,7 @@ export async function admin(u, p) {
   if (action === 'physical') return updatePhysicalRoom(u,id,d)
   return withIdentity(u, async (tx) => {
     if (action === 'room') {
-      permit(u, 'owner', 'manager')
+      permit(u, 'owner', 'manager', 'admin')
       const key = text(id || uid('room-'), 1, 80)
       const prev = await tx.one(
         'select data from rooms where id=$1 for update',
@@ -232,11 +232,11 @@ export async function admin(u, p) {
         [key, data]
       )
     } else if (action === 'unblock') {
-      permit(u, 'owner', 'manager')
+      permit(u, 'owner', 'manager', 'admin')
       const deleted = await tx.one('delete from blocks where id=$1 and physical_id is null returning id', [id])
       insist(deleted, 'Use the room board for a numbered room.', 409)
     } else if (action === 'offer') {
-      permit(u, 'owner', 'manager')
+      permit(u, 'owner', 'manager', 'admin')
       const code = text(id, 2, 32).toUpperCase()
       insist(/^[A-Z0-9_-]+$/.test(code), 'Invalid promo code')
       await tx.q(
@@ -254,7 +254,7 @@ export async function admin(u, p) {
         ]
       )
     } else if (action === 'settings') {
-      permit(u, 'owner', 'manager')
+      permit(u, 'owner', 'manager', 'admin')
       const prev = (
         await tx.one("select data from settings where id='property' for update")
       ).data
@@ -322,7 +322,7 @@ export async function admin(u, p) {
         [key, section, data, d.published === true]
       )
     } else if (action === 'restore') {
-      permit(u, 'owner', 'manager')
+      permit(u, 'owner', 'manager', 'admin')
       await tx.q(
         "update content set data=previous->'data',published=(previous->>'published')::boolean,previous=jsonb_build_object('data',data,'published',published) where id=$1 and previous is not null",
         [id]
