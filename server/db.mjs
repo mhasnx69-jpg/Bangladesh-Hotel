@@ -114,7 +114,7 @@ export async function withIdentity(identity, fn) {
     await c.query('set local search_path to hotel, pg_catalog')
     await c.query(
       "select set_config('hotel.actor',$1,true),set_config('hotel.duty',$2,true)",
-      [identity.id, identity.role]
+      [identity.id, identity.role === 'admin' ? 'manager' : identity.role]
     )
     const q = async (s, p = []) => (await c.query(s, p)).rows
     return fn({
