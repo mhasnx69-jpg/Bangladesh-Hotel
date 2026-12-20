@@ -1,5 +1,5 @@
  
-import {randomBytes,scrypt} from 'node:crypto';import {promisify} from 'node:util';
+import {randomBytes,scrypt} from 'node:crypto';import {promisify} from 'node:util';import {inviteOwner,verifySensitive} from './auth.mjs';
 const json=body=>body;const fail=(m,s)=>{throw Object.assign(new Error(m),{status:s})};
 const bad=m=>fail(m,400);
 const deny=()=>fail('You do not have permission for this action.',403);
@@ -68,13 +68,13 @@ export async function manageAction(tx,action,data,user){const query=tx.q,one=tx.
   if(!['owner','manager'].includes(role))return deny();
   return json({staff:await query('select id,email,role,active,(factor is not null) as factor_set from hotel.staff order by role,email')});
  }
- if(action==='factorReset'){
+ if(action==='factorReset'){await verifySensitive(tx,user,data);
   if(role!=='owner')return deny();
   const email=str(data?.email,160)?.toLowerCase(); if(!emailOk(email))return bad('Enter a valid staff email.');
   const rows=await query('update hotel.staff set factor=null where lower(email)=$1 returning email',[email]);
   return rows.length?json({ok:true}):bad('Staff account not found.');
  }
- if(action==='ownerHandover'){
+ if(action==='ownerInvite'){return json(await inviteOwner(tx,user,data))}if(action==='ownerInviteStatus'){if(role!=='owner')return deny();return json({pending:await one("select email,invite_expiry from hotel.staff where role='owner' and hash is null and invite_hash is not null order by invite_expiry desc limit 1")})}if(action==='ownerInviteCancel'){if(role!=='owner')return deny();await verifySensitive(tx,user,data);const rows=await query("delete from hotel.staff where role='owner' and hash is null and invite_hash is not null returning email");return json({ok:true,cancelled:rows.length})}if(action==='ownerHandover'){return bad('Use owner invite handover. The buyer sets their own password.');
   if(role!=='owner')return deny();
   const email=str(data?.email,160)?.toLowerCase(),name=str(data?.name,120),password=typeof data?.password==='string'?data.password:'';
   if(!emailOk(email)||!name||password.length<12||password.length>200)return bad('Enter the new owner name, valid email and a password of at least 12 characters.');
