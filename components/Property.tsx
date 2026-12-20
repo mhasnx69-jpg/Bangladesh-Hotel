@@ -336,7 +336,7 @@ export function RoomCard({
             </small>
           </span>
           <Link prefetch={false} className="textlink" href={'/rooms/' + room.id + query}>
-            {t('View room', 'রুম দেখুন')} <ArrowUpRight size={15} />
+            <span>{site.channels.online?t('Check availability for your dates','তারিখ অনুযায়ী availability দেখুন'):t('Call reception to book this room','বুক করতে রিসেপশনে কল করুন')}{(room.amenities?.length||room.amenitiesBn?.length)?' · '+t((room.amenities||[]).slice(0,3).join(', '),(room.amenitiesBn||[]).slice(0,3).join(', ')):''}</span>{t('View room', 'রুম দেখুন')} <ArrowUpRight size={15} />
           </Link>
         </div>
       </div>
@@ -362,7 +362,7 @@ export function Home({ ui }: { ui: Ui }) {
             <strong>{t(c.en, c.bn)}</strong> {t(c.bodyEn, c.bodyBn)}
           </div>
         ))}
-      <CoastalCover ui={ui} />
+      <CoastalCover ui={ui} /><div className='wrap' style={{display:'flex',gap:12,flexWrap:'wrap',padding:'16px 0'}}><a className='button' href='#find-room'>{t(site.channels.online?'Book a room':'Check rooms and call to book','রুম বুক করুন')}</a><a className='outline' href={'tel:'+site.settings.phone}>{t('Call reception','রিসেপশনে কল করুন')} {site.settings.phone}</a></div>
       <div id="find-room" className="reservationBand" tabIndex={-1}><div className="wrap reservationRow">
         <SearchBar ui={ui} home />
       </div></div>
